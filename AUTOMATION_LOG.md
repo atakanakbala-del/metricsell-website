@@ -1789,3 +1789,26 @@ stat in `blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`, flagged since 
 **Nothing genuinely new found this run.** No site code changed — only this `AUTOMATION_LOG.md`
 entry.
 No new items this run.
+
+## 2026-11-29
+
+`git fetch origin` + `git merge origin/main` — no-op, `origin/main` tip still `2ee7abd`, unchanged
+since 2026-11-26 (no new blog post today).
+
+Full standing-checklist re-verification from scratch, nothing new found:
+- `llms.txt` / `sitemap.xml` / `blog.html` / disk all agree on the same 45 `blog-*.html`
+  filenames (45/45/45).
+- Repo-wide grep for the old stale palette literals (`FFB84D`/`F0F4F8`/`D1DDE8`) returns zero
+  matches; `index.html`'s current `:root` values match `CLAUDE.md`'s documented palette exactly.
+- No `target="_blank"` link missing `rel="noopener"` anywhere in the repo.
+- No duplicate `id`s found in `index.html`/`blog.html`.
+- No stray dev artifacts or `.env*`/credential-pattern files found.
+
+Both standing ⚠️ Onay bekliyor items re-confirmed unchanged (palette ambiguity; unsourced example
+stat in `blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`, flagged since 2026-10-12).
+
+**Nothing genuinely new found this run.** No site code changed — only this `AUTOMATION_LOG.md`
+entry.
+
+### ⚠️ Onay bekliyor
+No new items this run.
