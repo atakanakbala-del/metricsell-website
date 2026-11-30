@@ -1812,3 +1812,28 @@ entry.
 
 ### ⚠️ Onay bekliyor
 No new items this run.
+
+## 2026-11-30
+
+`git merge origin/main` brought in 1 new commit: a new blog post,
+`blog-egitim-kurumsal-dil-egitimi-b2b-pazarlama.html` ("Kurumsal Dil Eğitimi Pazarlaması: Şirketlere
+Dil Kursu Satmanın 8 Yolu"). Clean merge, no conflicts (3 files / 451 insertions from `main`).
+
+Same two recurring patterns caught and fixed:
+- `llms.txt` was missing the new post — added (disk/`sitemap.xml`/`blog.html`/`llms.txt` all agree
+  on 46/46/46/46 `blog-*.html` entries now).
+- Blog-template palette drift — the new post's inline `<style>` block still had the old pre-rebrand
+  hex literals (`#FFB84D`/`#F0F4F8`/`#0F2744`/`#D1DDE8`, plus a hardcoded `.post-hero` gradient hex),
+  corrected to `index.html`'s current `:root` values (`#FFA733`/`#F4F7FB`/`#091A2F`/`#D8E3EE`).
+
+Checked and clean otherwise on the new post: all internal links/anchors resolve, no missing `alt`,
+no duplicate `id`s, correct `© 2026` copyright, no `target="_blank"` link missing `rel="noopener"`.
+Repo-wide re-verification also clean: no stray dev artifacts, no `.env*`/credential-pattern files.
+
+Both standing ⚠️ Onay bekliyor items re-confirmed unchanged (palette ambiguity; unsourced example
+stat in `blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`, flagged since 2026-10-12).
+
+Diff: 2 files, 5 insertions / 4 deletions (plus this `AUTOMATION_LOG.md` entry).
+
+### ⚠️ Onay bekliyor
+No new items this run.
