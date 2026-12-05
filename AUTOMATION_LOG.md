@@ -1,5 +1,25 @@
 # Automation Log
 
+## 2026-12-05
+
+`git fetch origin` + `git merge origin/main` — no-op, no new blog post or content change since
+the 2026-12-03 run (tip unchanged).
+
+Full standing checklist re-run: blog counts in sync across disk/`blog.html`/`sitemap.xml`/
+`llms.txt` (47/47/47/47, exact filename diff both directions); repo-wide grep for the known
+stale pre-rebrand literal set (`#FFB84D`/`#F0F4F8`/`#0F2744`/`#D1DDE8` *together as the old
+`.post-hero` gradient group*) returns zero matches — the standalone `#0F2744` occurrences in 6
+blog posts' `.cta-banner` gradients (`#0F2744 0%, #1B3A5C 100%`) are the *current*
+`--primary-dark` value used intentionally, not drift, double-checked against `index.html`'s
+live `:root` block; no `target="_blank"` link missing `rel="noopener"`; no `<img>` missing
+`alt`; `git status --ignored` clean, no stray dev artifacts. Both standing "⚠️ Onay bekliyor"
+items re-confirmed present and unchanged: the `CLAUDE.md` palette-vs-main-repo-palette
+ambiguity note, and the unsourced "%30-40 daha düşük görünürlük" stat in
+`blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html` (the adjacent %37-40 figure in the
+same post *is* cited to "Princeton'ın GEO araştırmasına göre"; the %30-40 one has no citation).
+
+**Nothing genuinely new this run — no site code changed, only this log entry.**
+
 ## 2026-12-03
 
 `git fetch origin` + `git merge origin/main` brought in 1 new commit since the 2026-12-02 run: a
