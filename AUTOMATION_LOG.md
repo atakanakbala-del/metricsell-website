@@ -1928,3 +1928,31 @@ entry.
 
 ### ⚠️ Onay bekliyor
 No new items this run.
+
+## 2026-12-06
+
+`git fetch origin` + checkout — `auto/maintenance` already had `origin/main`'s latest commit
+(`1ba4e58`, new blog post "Eğitim sektöründe Meta Anında Form (Lead Ads) ile öğrenci kaydı",
+`blog-egitim-meta-anlik-form-lead-ads-ogrenci-kayit.html`) merged in from a prior run; no new
+merge needed.
+
+Full standing-checklist re-verification from scratch, nothing new found:
+- `llms.txt` / `sitemap.xml` / `blog.html` / disk all agree on the same 47 `blog-*.html`
+  filenames (47/47/47/47).
+- New post checked individually: no old palette-literal hex codes (`FFB84D`/`F0F4F8`/`D1DDE8`),
+  no `target="_blank"` link missing `rel="noopener"`, no `<img>` missing `alt`, no duplicate
+  `id`s, correct `© 2026` copyright, `tracking.js` present.
+- Repo-wide grep for the old stale palette literals (`FFB84D`/`F0F4F8`/`D1DDE8`) returns zero
+  matches.
+- No `target="_blank"` link missing `rel="noopener"` anywhere in the repo.
+- No stray dev artifacts (`.log`/`.bak`/`.tmp`/`.orig`) or `.env*`/credential-pattern files found.
+
+Both standing ⚠️ Onay bekliyor items re-confirmed unchanged (palette ambiguity between
+`CLAUDE.md`'s documented palette and `index.html`'s current `:root` values; unsourced example
+stat in `blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`, flagged since 2026-10-12).
+
+**Nothing genuinely new found this run.** No site code changed — only this `AUTOMATION_LOG.md`
+entry.
+
+### ⚠️ Onay bekliyor
+No new items this run.
