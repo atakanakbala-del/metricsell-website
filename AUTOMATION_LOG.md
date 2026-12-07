@@ -1,5 +1,40 @@
 # Automation Log
 
+## 2026-12-07
+
+`git fetch origin` + `git merge origin/main` brought in 1 new commit since the 2026-12-06 run: a
+new blog post, `blog-ingiltere-saglik-turizmi-dis-klinigi-meta-ads.html` ("İngiltere'den Diş
+Hastası Çekmek İçin Meta Ads Stratejisi (2027 Rehberi)"). Clean auto-merge, no conflicts
+(`blog.html`/`sitemap.xml` only, 3 files/467 insertions from `main`).
+
+The new post repeated the same two recurring patterns as nearly every prior new-post run:
+- **`llms.txt`**: missing the new post (already present in `blog.html`/`sitemap.xml`/disk — all
+  three at 48, `llms.txt` at 47). Added at the end of the blog list, matching how prior additions
+  were appended — all four (`llms.txt`/`blog.html`/`sitemap.xml`/disk) now at 48/48/48/48.
+- **Blog-template palette drift**: stale `--accent-light: #FFB84D` / `--bg-secondary: #F0F4F8` /
+  `--bg-dark: #0F2744` / `--border: #D1DDE8` literals, plus a hardcoded `#F0F4F8` `.post-hero`
+  gradient literal. Corrected to `index.html`'s current values (read fresh from its `:root`
+  block): `#FFA733` / `#F4F7FB` / `#091A2F` / `#D8E3EE` (gradient to `#F4F7FB`). Repo-wide grep for
+  the old literals now returns zero matches.
+
+Checked and clean on the new post specifically: all `href`/`src` references (internal anchors
+`index.html#services`/`#sectors`/`#contact`, `saglik-turizmi-reklam-ajansi.html#contact`,
+`logo-icon*.png`, `tracking.js`) resolve to real files/ids on disk; no duplicate `id`s; both
+`<img>` tags have `alt` (empty + `aria-hidden` for decorative logo marks, consistent with sibling
+posts); its one `target="_blank"` link (Instagram) already has `rel="noopener noreferrer"`;
+correct `© 2026` copyright; `tracking.js` present.
+
+Both standing "⚠️ Onay bekliyor" items re-confirmed unchanged (palette ambiguity vs. the main
+MetricSell CLAUDE.md; unsourced example stat in
+`blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`, flagged since 2026-10-12). No new item
+from this post — the "2027" in its title is a forward-looking content date (year-ahead guide), not
+a typo; `© 2026` footer copyright is correctly the current year.
+
+Diff: 2 files, 7 insertions / 4 deletions (well within budget).
+
+### ⚠️ Onay bekliyor
+- No new item this run — see PR #7 description for the 2 standing items.
+
 ## 2026-12-05
 
 `git fetch origin` + `git merge origin/main` — no-op, no new blog post or content change since
