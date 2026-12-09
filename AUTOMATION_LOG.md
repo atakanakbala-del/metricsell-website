@@ -1,5 +1,24 @@
 # Automation Log
 
+## 2026-12-09
+
+`git fetch origin` + `git merge origin/main` — no-op, no new blog post or content change since
+the 2026-12-07 run (tip unchanged).
+
+Full standing checklist re-run: blog counts in sync across disk/`blog.html`/`sitemap.xml`/
+`llms.txt` (48/48/48/48, exact filename diff both directions); repo-wide grep for the known
+stale pre-rebrand literal set (`#FFB84D`/`#F0F4F8`/`#0F2744`/`#D1DDE8`) returns only the
+*current* `--primary-dark: #0F2744` value (in `index.html`'s live `:root` block and the
+`.cta-banner` gradients that intentionally reuse it) — no drift; every `target="_blank"` link
+already has `rel="noopener"`; no `<img>` missing `alt`; `git status --ignored` clean, no stray
+dev artifacts. Both standing "⚠️ Onay bekliyor" items re-confirmed present and unchanged (see
+PR #7 description).
+
+**Nothing genuinely new this run — no site code changed, only this log entry.**
+
+### ⚠️ Onay bekliyor
+- No new item this run — see PR #7 description for the 2 standing items.
+
 ## 2026-12-07
 
 `git fetch origin` + `git merge origin/main` brought in 1 new commit since the 2026-12-06 run: a
