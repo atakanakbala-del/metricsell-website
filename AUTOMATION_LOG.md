@@ -1,5 +1,32 @@
 # Automation Log
 
+## 2026-12-14
+
+`git fetch origin` + `git merge origin/main` brought in 1 new commit since the 2026-12-11 run: a
+new blog post, `blog-hollanda-iskandinavya-saglik-turizmi-dis-hastasi.html` ("Hollanda ve
+İskandinavya'dan Diş Hastası Kazanmak İçin Dijital Pazarlama Rehberi (2027)"). Clean auto-merge,
+no conflicts (`blog.html`/`sitemap.xml` only).
+
+The new post repeated only one of the two usual recurring patterns this time:
+- **`llms.txt`**: missing the new post (already present in `blog.html`/`sitemap.xml`/disk — all
+  three at 50, `llms.txt` at 49). Added at the end of the blog list, matching how prior additions
+  were appended — all four (`llms.txt`/`blog.html`/`sitemap.xml`/disk) now at 50/50/50/50.
+- **Blog-template palette drift**: NOT present this time — checked the new post's embedded
+  `:root`/inline styles for the stale `#FFB84D`/`#F0F4F8`/`#0F2744`/`#D1DDE8` literals, found none.
+
+Checked and clean on the new post specifically: all `href`/`src` references (internal pages +
+anchors `index.html#services`/`#sectors`/`#contact`, `saglik-turizmi-reklam-ajansi.html#contact`,
+2 sibling blog-post cross-links, `favicon.png`, `logo-icon*.png`, `tracking.js`) resolve to real
+files/ids on disk; no duplicate `id`s; no `<img>` missing `alt`; no `target="_blank"` link missing
+`rel="noopener"`; correct `© 2026` copyright.
+
+Both standing "⚠️ Onay bekliyor" items re-confirmed present and unchanged (see PR #7 description).
+
+Diff: 1 file, 1 insertion (well within budget).
+
+### ⚠️ Onay bekliyor
+- No new item this run — see PR #7 description for the 2 standing items.
+
 ## 2026-12-11
 
 `git fetch origin` + `git merge origin/main` — no-op, no new commit since the 2026-12-10 run
