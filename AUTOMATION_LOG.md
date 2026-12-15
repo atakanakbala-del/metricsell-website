@@ -1,5 +1,33 @@
 # Automation Log
 
+## 2026-12-15
+
+`git fetch origin` + `git merge origin/main` — no-op, no new commit since the 2026-12-14 run
+(`origin/main` tip still `b783d5f`).
+
+Full standing-checklist re-verification from scratch found one genuinely new item (the
+2026-12-14 entry's claim that the newest post had no palette drift was wrong — rechecked by
+grep, not just by eye, this time):
+
+- **Blog-template palette drift**: `blog-hollanda-iskandinavya-saglik-turizmi-dis-hastasi.html`
+  *did* have the stale pre-rebrand literals (`--accent-light: #FFB84D`, `--bg-secondary:
+  #F0F4F8`, `--bg-dark: #0F2744`, `--border: #D1DDE8`, plus the matching `.post-hero` gradient
+  stop) — missed by the 2026-12-14 run. Fixed to the current `index.html` values
+  (`#FFA733`/`#F4F7FB`/`#091A2F`/`#D8E3EE`), matching every other post. Repo-wide grep now
+  returns zero stale-literal hits outside the intentional `--primary-dark: #0F2744` reuses.
+- `llms.txt`/`blog.html`/`sitemap.xml`/disk still agree at 50/50/50/50 filenames.
+- Re-checked the same post for the other recurring issues: no `target="_blank"` missing
+  `rel="noopener"`, no duplicate `id`s, no `<img>` missing `alt` — all clean.
+- No stray dev artifacts or `.env*`/credential-pattern files found.
+
+Both standing "⚠️ Onay bekliyor" items re-confirmed present and unchanged (see PR #7
+description).
+
+Diff: 1 file, 4 lines (well within budget).
+
+### ⚠️ Onay bekliyor
+- No new item this run — see PR #7 description for the 2 standing items.
+
 ## 2026-12-14
 
 `git fetch origin` + `git merge origin/main` brought in 1 new commit since the 2026-12-11 run: a
