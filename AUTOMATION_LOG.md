@@ -1,5 +1,47 @@
 # Automation Log
 
+## 2026-12-16
+
+`git fetch origin` + checkout `auto/maintenance` — `git merge origin/main` reported "Already up
+to date" (`origin/main` tip still `b783d5f`, unchanged since the 2026-12-15 run; no new blog post
+today).
+
+Full standing-checklist re-verification from scratch (grepped fresh, not trusted from the prior
+entry, per the 2026-12-15 lesson), nothing new found:
+
+- `llms.txt` / `blog.html` / `sitemap.xml` / disk all agree on the same 50 `blog-*.html`
+  filenames (50/50/50/50, exact diff both directions, zero mismatches).
+- Repo-wide grep for the stale pre-rebrand palette literals (`FFB84D`/`F0F4F8`/`D1DDE8`) returns
+  zero matches anywhere; the 7 remaining `0F2744` hits are all the current, intentional
+  `--primary-dark: #0F2744` value and its `.cta-banner`/post-hero gradient reuses, not drift.
+  `CLAUDE.md`'s documented palette still matches `index.html`'s current `:root` values exactly.
+- Every `target="_blank"` link repo-wide already carries `rel="noopener"` (re-checked the full
+  anchor tags on the 4 files a short-context grep first flagged — `surucu-kursu-dil-okulu-reklam-
+  ajansi.html`, `index.html`, `eticaret-e-ihracat-ajansi.html`, `saglik-turizmi-reklam-ajansi.html`
+  — all false positives from long inline `style=` attributes pushing `rel=` past a short lookahead
+  window; the attribute is present on every one).
+- No `<img>` missing `alt`, no duplicate `id`s in `index.html`/`blog.html`.
+- Script-verified every local `href`/`src` across all `.html` files resolves to a real file, and
+  every `#fragment` link resolves to a real `id` on its target page — zero broken links/anchors
+  repo-wide (the only apparent misses, `404.html`'s root-relative `/favicon.png` etc., are correct
+  as-is since the site is served from the domain root per `CNAME`).
+- `404.html` has `noindex` as intended; its missing `<meta name="description">` is not worth
+  flagging on a deliberately non-indexed error page. `googled9b1b023e4cc4604.html`'s missing
+  description/viewport is the known Google-verification-stub false positive, not an issue.
+- No stray dev artifacts (`.bak`/`.orig`/`.tmp`/`.log`) or `.env*`/credential-pattern files found.
+- No payment/billing, auth, or database-migration code anywhere in this static site (none
+  expected; re-confirmed).
+
+Both standing "⚠️ Onay bekliyor" items re-confirmed present and unchanged (palette-ambiguity note
+in `CLAUDE.md`; unsourced example stat in `blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`,
+flagged since 2026-10-12) — see PR #7 description.
+
+**Nothing genuinely new found this run.** No site code changed — only this `AUTOMATION_LOG.md`
+entry.
+
+### ⚠️ Onay bekliyor
+- No new item this run — see PR #7 description for the 2 standing items.
+
 ## 2026-12-15
 
 `git fetch origin` + `git merge origin/main` — no-op, no new commit since the 2026-12-14 run
