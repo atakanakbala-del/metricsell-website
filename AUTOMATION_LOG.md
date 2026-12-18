@@ -2220,3 +2220,29 @@ entry.
 
 ### ⚠️ Onay bekliyor
 No new items this run.
+
+## 2026-12-18
+
+`git fetch origin` + `git merge origin/main` — already up to date. 2 new blog posts since
+2026-12-12 ("Hollanda ve İskandinavya'dan diş hastası kazanma rehberi",
+`blog-hollanda-iskandinavya-saglik-turizmi-dis-hastasi.html`; "Sağlık turizmi: Google Ads
+Performance Max", `blog-saglik-turizmi-performance-max-uluslararasi-hasta.html`) were already
+merged into `auto/maintenance` by a prior run.
+
+Full standing-checklist re-verification from scratch, nothing new found:
+- `llms.txt` / `sitemap.xml` / `blog.html` / disk all agree on the same 51 `blog-*.html`
+  filenames (51/51/51/51).
+- Both new posts individually checked: no old palette-literal hex codes
+  (`FFB84D`/`F0F4F8`/`D1DDE8`), no `target="_blank"` link missing `rel="noopener"`, no `<img>`
+  missing `alt`, no duplicate `id`s, all `index.html#services`/`#sectors`/`#contact` anchors
+  resolve to real ids, correct `© 2026` copyright, `tracking.js` present.
+- No stray dev artifacts (`.log`/`.bak`/`.tmp`/`.orig`) or `.env*`/credential-pattern files found.
+
+Both standing ⚠️ Onay bekliyor items re-confirmed unchanged (palette ambiguity; unsourced example
+stat in `blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`, flagged since 2026-10-12).
+
+**Nothing genuinely new found this run.** No site code changed — only this `AUTOMATION_LOG.md`
+entry.
+
+### ⚠️ Onay bekliyor
+No new items this run.
