@@ -1,5 +1,37 @@
 # Automation Log
 
+## 2026-12-25
+
+`git fetch origin` + `git merge origin/main` brought in 1 new commit since the 2026-12-22 run: a
+new blog post, `blog-eticaret-sadakat-programi-tekrar-satin-alma.html` ("E-ticarette Sadakat
+Programı ile Tekrar Satın Alma Oranını Artırmanın 8 Yolu"). Clean auto-merge, no conflicts
+(`blog.html`/`sitemap.xml` only, 3 files/452 insertions from `main`).
+
+The new post repeated the same two recurring patterns as nearly every prior new-post run:
+- **`llms.txt`**: missing the new post (already present in `blog.html`/`sitemap.xml`/disk — all
+  three at 53, `llms.txt` at 52). Added at the end of the blog list, matching how prior additions
+  were appended — all four (`llms.txt`/`blog.html`/`sitemap.xml`/disk) now at 53/53/53/53 (exact
+  filename diff both directions).
+- **Blog-template palette drift**: stale `--accent-light: #FFB84D` / `--bg-secondary: #F0F4F8` /
+  `--bg-dark: #0F2744` / `--border: #D1DDE8` literals, plus a hardcoded `#F0F4F8` `.post-hero`
+  gradient literal. Corrected to `index.html`'s current values (read fresh from its `:root`
+  block): `#FFA733` / `#F4F7FB` / `#091A2F` / `#D8E3EE` (gradient to `#F4F7FB`). Repo-wide grep for
+  the old literals now returns zero matches.
+
+Checked and clean on the new post specifically: no `target="_blank"` link missing
+`rel="noopener"`, no `<img>` missing `alt`, no duplicate `id`s, the three
+`index.html#services`/`#sectors`/`#contact` anchors resolve to real ids, correct `© 2026`
+copyright, `tracking.js` present.
+
+Both standing "⚠️ Onay bekliyor" items re-confirmed present and unchanged (palette-ambiguity note
+in `CLAUDE.md`; unsourced example stat in `blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`,
+flagged since 2026-10-12) — see PR #7 description.
+
+Diff: 2 files, 5 insertions / 4 deletions (well within budget).
+
+### ⚠️ Onay bekliyor
+- No new item this run — see PR #7 description for the 2 standing items.
+
 ## 2026-12-22
 
 `git fetch origin` + checkout — `origin/main` unchanged since 2026-12-21 (no new blog post
