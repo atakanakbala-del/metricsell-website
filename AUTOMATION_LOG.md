@@ -1,5 +1,47 @@
 # Automation Log
 
+## 2026-12-26
+
+`git fetch origin` + `git merge origin/main` brought in 1 new commit since the 2026-12-25 run: 2
+new standalone pages — `atakan-akbala.html` (founder bio page) and
+`e-ticaret-yapay-zeka-cozumleri.html` (e-ticaret AI çözümleri landing page) — plus `index.html`
+updated to surface e-ticaret priority, and both new pages already added to `llms.txt`/
+`sitemap.xml` in the same commit. Clean auto-merge, no conflicts (5 files/896 insertions from
+`main`).
+
+Both new pages use the same blog-post-style inline `<style>` template as every blog post, and
+repeated the same recurring palette-drift pattern as prior new-post runs (this time on
+standalone pages rather than `blog-*.html`): stale `--accent-light: #FFB84D` /
+`--bg-secondary: #F0F4F8` / `--bg-dark: #0F2744` / `--border: #D1DDE8` literals, plus the
+hardcoded `#F0F4F8` `.post-hero` gradient literal. Corrected both to `index.html`'s current
+values: `#FFA733` / `#F4F7FB` / `#091A2F` / `#D8E3EE` (gradient to `#F4F7FB`). Repo-wide grep for
+the old literals now returns zero matches again.
+
+`llms.txt` gap check: not applicable this run — both new pages were already added to `llms.txt`
+by `main` in the same commit (unlike the usual blog-post pattern where `llms.txt` lags). Verified
+53 unique `blog-*.html` filenames still agree exactly across disk/`blog.html`/`sitemap.xml`/
+`llms.txt` (a naive line-count grep on `llms.txt` returns 59 due to each blog entry's URL+title
+both matching the filename pattern on one line — de-duplicated filename comparison confirms no
+actual gap).
+
+Checked and clean on both new pages: no `target="_blank"` link missing `rel="noopener"`, no
+`<img>` missing `alt` (both have empty decorative `alt=""` with `aria-hidden="true"` on logo
+icons, consistent with other pages), no duplicate `id`s, all `index.html#services` /
+`#sectors` / `#contact` anchors resolve to real ids, all internal `.html` links resolve to
+existing files, correct `© 2026` copyright, `tracking.js` present. Full repo-wide re-check:
+zero `target="_blank"` links missing `rel="noopener"` anywhere, no stray dev artifacts
+(`.bak`/`.tmp`/`.orig`/`.log`), no `.env*`/credential-pattern files.
+
+Both standing "⚠️ Onay bekliyor" items re-confirmed present and unchanged (palette-ambiguity note
+in `CLAUDE.md` — note already present there, no new decision made; unsourced example stat in
+`blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`, flagged since 2026-10-12) — see PR #7
+description.
+
+Diff: 2 files, 16 lines changed (well within budget).
+
+### ⚠️ Onay bekliyor
+- No new item this run — see PR #7 description for the 2 standing items.
+
 ## 2026-12-25
 
 `git fetch origin` + `git merge origin/main` brought in 1 new commit since the 2026-12-22 run: a
