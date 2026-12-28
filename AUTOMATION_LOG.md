@@ -2408,3 +2408,43 @@ entry.
 
 ### ⚠️ Onay bekliyor
 No new items this run.
+
+## 2026-12-28
+
+`git fetch origin` + `git merge origin/main` brought in 4 new commits since the 2026-12-20 run
+(clean auto-merge, no conflicts): 1 new blog post
+(`blog-egitim-tavsiye-programi-ogrenci-kazanimi.html`, "Sürücü Kursu ve Dil Okulu İçin Tavsiye
+Programı"), plus 3 commits already covered by the 2026-12-26 entry above
+(`blog-surucu-kursu-kurumsal-filo-egitimi-b2b-pazarlama.html`,
+`blog-eticaret-sadakat-programi-tekrar-satin-alma.html`, `atakan-akbala.html`,
+`e-ticaret-yapay-zeka-cozumleri.html`, `index.html` e-ticaret-priority update).
+
+Two genuinely new findings on the newest post, same recurring pattern already documented for
+prior new posts/pages (2026-12-26 entry and earlier) — this is the first time it recurred since
+that fix, so treated as new rather than re-flagging:
+
+1. **Palette drift**: `blog-egitim-tavsiye-programi-ogrenci-kazanimi.html`'s inline `<style>`
+   block shipped with the stale literals `--accent-light: #FFB84D`, `--bg-secondary: #F0F4F8`,
+   `--bg-dark: #0F2744`, `--border: #D1DDE8` (×2 for `--bg-secondary`, including the
+   `.post-hero` gradient), instead of the site's current palette
+   (`#FFA733`/`#F4F7FB`/`#091A2F`/`#D8E3EE`, confirmed against `index.html`'s live `:root` and
+   every other 2026-12 post). Fixed: all 5 occurrences updated to the current values.
+2. **`llms.txt` gap**: the new post was present in `sitemap.xml` and `blog.html` but missing
+   from `llms.txt`. Added the missing line (same format/position as its neighbors, right after
+   the two 2026-12-26 education/e-ticaret entries).
+
+Re-verified after the fixes: `llms.txt`/`sitemap.xml`/`blog.html`/disk now agree on the same 54
+`blog-*.html` filenames (54/54/54/54); repo-wide grep for `FFB84D`/`F0F4F8`/`D1DDE8` returns zero
+hits anywhere. Also checked and clean on all 5 files touched since the 2026-12-20 run (the 4
+above plus the new blog post): no `<img>` missing `alt`, no duplicate `id`s, no `target="_blank"`
+missing `rel="noopener"`, `tracking.js` present, correct `© 2026` copyright.
+
+Both long-standing ⚠️ Onay bekliyor items re-confirmed unchanged (palette ambiguity between
+`CLAUDE.md`'s documented palette and `index.html`'s current `:root` values; unsourced example
+stat in `blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`, flagged since 2026-10-12).
+
+Diff this run: 2 files changed (`blog-egitim-tavsiye-programi-ogrenci-kazanimi.html`, `llms.txt`),
+~9 lines.
+
+### ⚠️ Onay bekliyor
+No new items this run (both standing items unchanged, see above).
