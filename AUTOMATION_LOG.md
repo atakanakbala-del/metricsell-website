@@ -1,5 +1,44 @@
 # Automation Log
 
+## 2026-12-31
+
+`git fetch origin` + `git merge origin/main` brought in 1 new commit since the 2026-12-29 run
+(clean auto-merge, no conflicts): 1 new blog post —
+`blog-saglik-turizmi-obezite-cerrahisi-bariatrik-pazarlama.html` ("Obezite Cerrahisi (Bariatrik)
+Turizminde Ocak Talep Artışını Değerlendirme Rehberi") — plus its `blog.html`/`sitemap.xml`
+entries, already added in that same upstream commit.
+
+Two genuinely new findings on the new post, the same recurring pattern flagged on prior new posts
+(most recently 2026-12-28):
+
+1. **Palette drift**: the post's inline `<style>` block shipped with the stale pre-rebrand
+   literals `--accent-light: #FFB84D`, `--bg-secondary: #F0F4F8`, `--bg-dark: #0F2744`,
+   `--border: #D1DDE8` (×4, plus a 5th occurrence of `#F0F4F8` in the `.post-hero` gradient)
+   instead of the site's current palette (`#FFA733`/`#F4F7FB`/`#091A2F`/`#D8E3EE`, confirmed
+   against `CLAUDE.md` and `index.html`'s live `:root`). Fixed: all 5 occurrences updated.
+2. **`llms.txt` gap**: the new post was present in `sitemap.xml` and `blog.html` but missing from
+   `llms.txt`. Added the missing line, same format/position as its neighbors, right after the
+   2026-12-29-run's last entry.
+
+Re-verified after the fixes: `llms.txt`/`sitemap.xml`/`blog.html`/disk now agree on the same 55
+`blog-*.html` filenames (55/55/55/55, exact filename diff both directions); repo-wide grep for
+`FFB84D`/`F0F4F8`/`D1DDE8`/`0F2744` returns zero hits anywhere. Also checked and clean on the new
+post: no `<img>` missing `alt` (the two `<img>` tags are decorative logos with `alt=""
+aria-hidden="true"`, matching the site-wide pattern), no duplicate `id`s, no `target="_blank"`
+missing `rel="noopener"`, `tracking.js` present, correct `© 2026` copyright, and all
+`index.html#services`/`#sectors`/`#contact` anchors resolve to real ids.
+
+Both long-standing ⚠️ Onay bekliyor items re-confirmed unchanged (palette-ambiguity note in
+`CLAUDE.md` between this repo's palette and the main MetricSell `CLAUDE.md`'s documented
+lacivert/amber palette; unsourced example stat in
+`blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`, flagged since 2026-10-12).
+
+Diff this run: 2 files changed (`blog-saglik-turizmi-obezite-cerrahisi-bariatrik-pazarlama.html`,
+`llms.txt`), ~9 lines.
+
+### ⚠️ Onay bekliyor
+No new items this run (both standing items unchanged, see above).
+
 ## 2026-12-26
 
 `git fetch origin` + `git merge origin/main` brought in 1 new commit since the 2026-12-25 run: 2
