@@ -1,5 +1,59 @@
 # Automation Log
 
+## 2027-01-01
+
+`git fetch origin` + checkout `auto/maintenance` — `git merge origin/main` reported "Already up
+to date" (`origin/main` tip still `95c4f42`, already merged into this branch during the
+2026-12-31 run; no new blog post or other commit since).
+
+One genuinely new finding this run, caused by the calendar turning over rather than by new
+content: the footer copyright year was stale.
+
+1. **Stale footer copyright year**: every page's footer still read `© 2026 MetricSell` (58
+   occurrences using the `©` character, plus `index.html`'s single `&copy; 2026` entity
+   occurrence) — accurate on every prior run through 2026-12-31, now wrong since today is
+   2027-01-01. Updated all 59 occurrences to `2027`. Confirmed the match was exact and
+   footer-only before replacing (no unrelated "2026" references, e.g. dated example text,
+   were touched).
+
+Full standing-checklist re-verification, nothing else new:
+- `llms.txt` / `sitemap.xml` / `blog.html` / disk all agree on the same 55 `blog-*.html`
+  filenames (55/55/55/55).
+- Repo-wide grep for the stale pre-rebrand palette literals (`FFB84D`/`F0F4F8`/`D1DDE8`) returns
+  zero matches. `0F2744` does appear in 7 files (6 older-template blog posts plus `index.html`
+  itself), but as the intentional `--primary-dark`/cta-banner-gradient color already used in
+  `index.html` — not the stale-template palette-drift pattern, so left untouched.
+- Scripted href/src + same-page/cross-page anchor check across all `.html` files: 0 broken
+  internal links or anchors.
+- No `target="_blank"` link missing `rel="noopener"`, no duplicate `id`s, no `<img>` missing
+  `alt`, no stray dev artifacts, no `.env*`/credential-pattern files, no `TODO`/`FIXME`/"lorem
+  ipsum" in site content.
+- Spot-checked external URLs (partsmercedes.com.tr, trygrafix.com, policies.google.com,
+  facebook.com/privacy, youtube.com, metricsell.com + several blog canonical URLs): all 200 OK.
+  Instagram (429) and LinkedIn (999) returned bot-blocking status codes to the automated
+  request, the known false-positive pattern for those two domains, not actual broken links.
+- `CLAUDE.md`'s palette-ambiguity note still accurately describes the current state (this repo's
+  palette vs. the main MetricSell `CLAUDE.md`'s "lacivert `#0F3A60` / amber `#F5A623`") — no
+  change needed.
+- The 6 older-template blog posts with no footer/copyright at all
+  (`blog-amazon-avrupa-ppc-acos-dusurme-taktikleri.html`,
+  `blog-dil-okulu-ielts-ogrenci-kayit-hunisi.html`,
+  `blog-fransa-saglik-turizmi-dis-klinigi-meta-ads.html`,
+  `blog-istanbul-surucu-kursu-dijital-pazarlama-rehberi.html`,
+  `blog-korfez-saglik-turizmi-sac-ekim-meta-ads.html`,
+  `blog-trendyol-buybox-roas-optimizasyonu.html`) remain a known, already-documented structural
+  difference (different inline template, no footer markup at all) — not a new finding, and
+  adding a whole footer is a bigger structural change than this automated pass's scope.
+
+Both long-standing ⚠️ Onay bekliyor items re-confirmed unchanged (palette-ambiguity note in
+`CLAUDE.md`; unsourced example stat in
+`blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`, flagged since 2026-10-12).
+
+Diff this run: 59 files changed (footer copyright year bump only), 59 insertions / 59 deletions.
+
+### ⚠️ Onay bekliyor
+No new items this run (both standing items unchanged, see above).
+
 ## 2026-12-31
 
 `git fetch origin` + `git merge origin/main` brought in 1 new commit since the 2026-12-29 run
