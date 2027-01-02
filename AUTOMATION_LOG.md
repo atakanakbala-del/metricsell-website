@@ -1,5 +1,51 @@
 # Automation Log
 
+## 2027-01-02
+
+`git fetch origin` + `git merge origin/main` — "Already up to date" (`origin/main` tip still
+`95c4f42`, no new commit since the 2027-01-01 run).
+
+One genuinely new finding this run (not caused by new content — a pre-existing issue never
+previously flagged in this log): an **accessibility heading-order skip in `index.html`**. The
+hero section's two "motion ad preview" video-teaser cards (`.motion-ad-preview`, inside the
+interactive hero widget) used `<h5>` for their card titles, which followed the page's single
+`<h1>` directly with no intervening `<h2>`/`<h3>`/`<h4>` — a level-skip, and also inconsistent
+with every other small label in that same widget (`stat-label`, `dash-channel-tag`, etc.), which
+all use non-heading `<div>`/`<span>` elements. Fixed by changing both `<h5>` occurrences to
+`<div class="motion-ad-title">` and moving their CSS rule from the `.motion-ad-text h5` selector
+to `.motion-ad-text .motion-ad-title` (carrying over the `font-weight: 800` and
+`'Plus Jakarta Sans'` font-family the shared `h1, h2, h3, h4, h5` rule had been supplying, so
+there is no visual change — confirmed no other file uses `.motion-ad-text`, this component only
+exists in `index.html`). Re-checked `index.html`'s heading sequence after the fix: strictly
+`h1 → h2 → h3 → h4`, no skips, except the one hidden `<h4>` inside the YouTube Shorts modal
+dialog (`#videoModal`, `display:none` until opened via JS) which appears before the page's `<h1>`
+in DOM order — left alone, since a `display:none` element is removed from the accessibility tree
+and only the dialog's own heading is relevant once it's opened, which is the correct pattern for
+a modal dialog title.
+
+Site-wide heading-order grep (`<h[1-6]>` sequence per file, all `.html` files including the
+redirect-stub pages under subdirectories) confirmed this was the only `<h5>`/`<h6>` usage
+anywhere in the repo — no other file needed a change.
+
+Full standing-checklist re-verification, nothing else new:
+- `llms.txt` / `sitemap.xml` / `blog.html` / disk all agree on the same 55 `blog-*.html`
+  filenames (55/55/55/55).
+- Repo-wide grep for the stale pre-rebrand palette literals (`FFB84D`/`F0F4F8`/`D1DDE8`) returns
+  zero matches.
+- No stray dev artifacts (`.bak`/`.tmp`/`.orig`/`~`/`.swp`), no `.env*`/credential-pattern files,
+  no `<img>` missing `alt`, no `TODO`/`FIXME`/"lorem ipsum" in site content.
+- Footer copyright is `© 2027` (carried over from the 2027-01-01 run, still correct).
+
+Both long-standing ⚠️ Onay bekliyor items re-confirmed unchanged (palette-ambiguity note in
+`CLAUDE.md`; unsourced example stat in
+`blog-eihracat-yapay-zeka-arama-chatgpt-perplexity.html`, flagged since 2026-10-12).
+
+Diff this run: 1 file changed (`index.html`), 6 lines (3 insertions / 3 deletions).
+
+### ⚠️ Onay bekliyor
+No new items this run (the heading-order fix above was a safe, no-visual-change mechanical fix,
+not a judgment call needing sign-off; both standing items remain unchanged, see above).
+
 ## 2027-01-01
 
 `git fetch origin` + checkout `auto/maintenance` — `git merge origin/main` reported "Already up
